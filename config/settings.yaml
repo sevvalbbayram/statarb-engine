@@ -1,0 +1,43 @@
+universe:
+  n_stocks: 100
+  index: "^GSPC"
+  min_market_cap: 5e9
+  min_avg_volume: 1e6
+
+pair_selection:
+  lookback_days: 252
+  min_coint_pvalue: 0.05
+  min_half_life: 5
+  max_half_life: 60
+  correlation_threshold: 0.75
+  max_pairs: 20
+
+signals:
+  entry_zscore: 2.0
+  exit_zscore: 0.5
+  stop_loss_zscore: 3.5
+  max_holding_days: 30
+
+risk:
+  max_position_pct: 0.05       # 5% of portfolio per leg
+  max_gross_exposure: 1.5      # 150% gross
+  max_net_exposure: 0.20       # 20% net
+  kelly_fraction: 0.25         # fractional Kelly
+  var_confidence: 0.99
+  max_drawdown_pct: 0.15       # kill switch at 15% drawdown
+  daily_loss_limit_pct: 0.03
+
+execution:
+  commission_bps: 5            # 5bps per trade
+  slippage_bps: 2              # 2bps market impact
+  initial_capital: 1_000_000
+
+kalman:
+  transition_covariance: 1e-4
+  observation_covariance: 1e-2
+  initial_state_mean: 1.0
+  initial_state_covariance: 1.0
+
+regime:
+  n_states: 2
+  lookback: 60
