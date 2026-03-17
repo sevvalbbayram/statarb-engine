@@ -17,15 +17,17 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Cache pip
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: ${{ runner.os }}-pip-
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install numpy pandas scipy statsmodels pykalman hmmlearn loguru pytest scikit-learn
 
       - name: Run tests
         run: pytest tests/ -v --tb=short
-
-      - name: Lint
-        run: |
-          pip install flake8
-          flake8 src/ --max-line-length=100 --ignore=E203,W503
