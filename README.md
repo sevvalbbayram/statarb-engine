@@ -101,7 +101,7 @@ statarb/
 pip install -r requirements.txt
 
 # Run backtest
-python main.py --mode backtest --start 2020-01-01 --end 2024-01-01
+python main.py --mode backtest --start 2020-01-01 --end 2025-01-01
 
 # Run live paper trading (no real money)
 python main.py --mode paper
