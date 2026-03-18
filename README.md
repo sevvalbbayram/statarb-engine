@@ -42,7 +42,7 @@
 5. **Regime Detection** — Hidden Markov Model filters out trending regimes where stat-arb breaks down
 6. **Vectorized backtester** — no look-ahead bias, includes realistic transaction costs and slippage
 
-## Results (Backtest 2019–2024, SPY universe top 100)
+## Results (Backtest 2020–2025, SPY universe top 100)
 
 | Metric | Value |
 |--------|-------|
